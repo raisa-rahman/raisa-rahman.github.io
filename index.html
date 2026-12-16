@@ -122,7 +122,7 @@ h3{font-family:var(--body); font-size:1.15rem; font-weight:700; letter-spacing:-
 .card .tape{position:absolute; top:-.75rem; left:.9rem; z-index:2}
 .card.dim{opacity:.3}
 .card.dim:hover{opacity:.6}
-.c-sb{--acc:var(--moss)} .c-sc{--acc:var(--chambray)} .c-cm{--acc:var(--rose)} .c-gp{--acc:var(--olive)} .c-desk{--acc:var(--mustard)} .c-db{--acc:var(--cement)} .c-game{--acc:var(--rust)} .c-cpp{--acc:var(--chambray)} .c-lp{--acc:var(--olive)} .c-hs{--acc:var(--rose)}
+.c-ss{--acc:var(--rose)} .c-sb{--acc:var(--moss)} .c-sc{--acc:var(--chambray)} .c-cm{--acc:var(--rose)} .c-gp{--acc:var(--olive)} .c-desk{--acc:var(--mustard)} .c-db{--acc:var(--cement)} .c-game{--acc:var(--rust)} .c-cpp{--acc:var(--chambray)} .c-lp{--acc:var(--olive)} .c-hs{--acc:var(--rose)}
 .tags{display:flex; flex-wrap:wrap; gap:.35rem}
 .tag{font-family:var(--type); font-size:.72rem; padding:.14rem .55rem; border-radius:999px; background:var(--canvas); border:1px solid var(--ink-soft)}
 
@@ -186,6 +186,13 @@ figcaption{font-size:.9rem; color:var(--ink-soft); font-style:italic}
 .mini p{font-size:.95rem}
 .mini pre{margin:.2rem 0 0; background:var(--khaki); border-radius:10px; padding:.7rem .8rem; font-family:var(--type); font-size:.74rem; line-height:1.5; overflow-x:auto; white-space:pre}
 .shots{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:1rem}
+.yt{position:relative; aspect-ratio:16/9; border:1.5px solid var(--ink); border-radius:12px; overflow:hidden; background:#000}
+.yt iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+.journey{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.8rem; counter-reset:j}
+.journey li{background:var(--bleach); border:1.5px solid var(--ink); border-radius:14px; padding:.8rem 1rem; counter-increment:j}
+.journey li::before{content:counter(j); font-family:var(--marker); font-size:1.5rem; display:block; line-height:1}
+.journey h3{margin:.2rem 0 .3rem}
+@media (max-width:760px){.journey{grid-template-columns:1fr 1fr}}
 video{display:block; width:100%; max-width:100%; border:1.5px solid var(--ink); border-radius:12px; background:#000}
 .stats{display:flex; flex-wrap:wrap; gap:.8rem}
 .stat{background:var(--bleach); border:1.5px solid var(--ink); border-radius:14px; padding:.7rem 1rem; display:flex; flex-direction:column; min-width:8.5rem}
@@ -337,6 +344,17 @@ footer{max-width:68rem; margin:0 auto; padding-block:2rem 3rem; border-top:2px s
   <section class="section" id="work" aria-labelledby="work-h">
     <span class="tape" id="work-h">Selected work</span>
     <div class="grid">
+      <a class="card c-ss full" href="#seatsignal">
+        <span class="tape rose">Group project</span>
+        <div class="pic"><img src="img/ss-mockup.jpg" alt="SeatSignal mock-up in a Tube carriage: a tap reader by the doors and a glowing light on the priority-seat grab pole" style="object-position:center 40%"></div>
+        <div class="body">
+          <span class="stamp">Interaction Design, UCL MSc · Oct–Dec 2026</span>
+          <h3>SeatSignal: Ask Without Asking</h3>
+          <p>Passengers with invisible conditions can tap their card to ask for a priority seat, without speaking or explaining why. Nine interviews, three rounds of prototyping (including an ESP32 build tested on a real Tube) and a 22-person evaluation.</p>
+          <div class="tags"><span class="tag">Interviews</span><span class="tag">Experience prototyping</span><span class="tag">ESP32 prototype</span><span class="tag">Evaluation</span></div>
+          <div class="links"><span>Read the case study and watch the video →</span></div>
+        </div>
+      </a>
       <a class="card c-sb wide" href="#studybuddy">
         <span class="tape moss">Case study</span>
         <div class="pic"><img src="img/journey-map.jpg" alt="StudyBuddy journey map across five stages of a study session"></div>
@@ -788,6 +806,145 @@ footer{max-width:68rem; margin:0 auto; padding-block:2rem 3rem; border-top:2px s
   </section>
 </div>
 
+<!-- ============ SEATSIGNAL ============ -->
+<div id="view-seatsignal" class="wrap read" hidden>
+  <a class="back" href="#">← All work</a>
+  <section class="section" style="padding-top:2rem">
+    <span class="tape">Case study · Physical interaction design · 2026</span>
+    <h1>SeatSignal: Ask Without Asking</h1>
+    <p class="lede" style="font-size:1.2rem">A tap-to-request system that lets Tube passengers with invisible conditions ask for a priority seat <span class="scribble">without speaking, explaining or proving anything</span>.</p>
+    <div class="meta">
+      <div><span class="stamp">My role</span><span>One of five researchers and designers</span></div>
+      <div><span class="stamp">Context</span><span>PSYC0097 Interaction Design, UCL MSc HCI</span></div>
+      <div><span class="stamp">Methods</span><span>Autoethnography, interviews, Crazy 8s, experience prototyping, survey, expert interviews</span></div>
+      <div><span class="stamp">Tools</span><span>ESP32, RFID, LEDs, Figma, 3D mock-ups</span></div>
+    </div>
+    <div class="btns"><button type="button" class="btn" onclick="document.getElementById('ss-video').scrollIntoView({behavior:'smooth'})">Watch the video</button><a class="btn alt" href="https://youtu.be/WkmvSNPP3J8" target="_blank" rel="noopener">Open on YouTube ↗</a></div>
+  </section>
+
+  <section class="section">
+    <span class="stamp">The problem</span>
+    <h2>Asking for a seat means explaining yourself to a stranger</h2>
+    <p>Priority seats work when a need is visible: a cane, a bump, a pushchair. People with conditions like chronic pain, fatigue or early pregnancy look able-bodied, so asking means explaining something private to a stranger. TfL's "Please offer me a seat" badge exists, but most seated passengers are looking down at their phones and never see it.</p>
+    <div class="stats">
+      <div class="stat"><b>41%</b><span>of badge users often need a seat</span></div>
+      <div class="stat"><b>87%</b><span>of passengers say they'd give one up</span></div>
+      <div class="stat"><b>1 in 4</b><span>feel awkward offering</span></div>
+    </div>
+    <p class="callout">How might we let passengers with invisible needs request a seat without speaking, explaining or showing their condition, and still reach seated passengers who aren't looking up?</p>
+  </section>
+
+  <section class="section">
+    <span class="stamp">Process</span>
+    <h2>Double Diamond, with real Tube rides in the middle</h2>
+    <figure>
+      <img class="zoom" src="img/ss-double-diamond.jpg" alt="Double Diamond diagram mapping our research and design activities to each phase" loading="lazy">
+      <figcaption>Our activities mapped onto the Double Diamond. Tap to enlarge.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section">
+    <span class="stamp">Research</span>
+    <h2>Autoethnography, then two rounds of interviews</h2>
+    <p>We started by riding the Tube ourselves and noting how seat offers did and didn't happen. Then we ran two rounds of semi-structured interviews with nine people: five in the first round, and four more to test the themes from the first.</p>
+    <div class="notes">
+      <div class="note"><span class="stamp">Theme 1</span><h3>Civil inattention</h3><p>Passengers keep to themselves on purpose. Eyes on phones is the norm, so a badge on a coat rarely gets seen.</p></div>
+      <div class="note"><span class="stamp">Theme 2</span><h3>Visibility decides who gets a seat</h3><p>People offer seats to needs they can see. Invisible needs get doubted, so people with them often don't ask.</p></div>
+      <div class="note"><span class="stamp">Theme 3</span><h3>Managing how you look</h3><p>Requesters worry about looking like a fraud. Offerers worry about offending someone who doesn't need it.</p></div>
+      <div class="note"><span class="stamp">Theme 4</span><h3>Someone else will do it</h3><p>In a full carriage, responsibility spreads out, so often nobody moves.</p></div>
+    </div>
+    <div class="shots">
+      <figure><img class="zoom" src="img/ss-persona-emma.jpg" alt="Persona of Emma, 34, who lives with ankylosing spondylitis and wants a seat without explaining her condition" loading="lazy"><figcaption>Emma, the requester: "I just don't want to have to explain myself to a stranger at 8am."</figcaption></figure>
+      <figure><img class="zoom" src="img/ss-persona-paul.jpg" alt="Persona of Paul, 40, who wants to offer his seat but can't tell who needs it" loading="lazy"><figcaption>Paul, the offerer: "I want to offer my seat, but I can't tell who needs it."</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="stamp">Requirements</span>
+    <h2>22 requirements, boiled down to four</h2>
+    <div class="reqs">
+      <div class="req"><strong>R1 · Ask without speaking or proving</strong><p>No words, no explanation, no visible label of a condition.</p></div>
+      <div class="req"><strong>R2 · Reach riders who aren't looking up</strong><p>The signal has to break through phones and headphones.</p></div>
+      <div class="req"><strong>R3 · Don't single anyone out</strong><p>Neither the requester nor one particular seated passenger should be put on the spot.</p></div>
+      <div class="req"><strong>R4 · Only prompt people nearby</strong><p>Alert the priority seats close to the requester, not the whole carriage.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="stamp">Ideation and prototyping</span>
+    <h2>From sketches to a working circuit on a real train</h2>
+    <p>Two rounds of Crazy 8s gave us ideas from smart badges to seat lights. We mapped every touchpoint in a carriage, built low-fi models in parallel, then a mid-fi prototype: an ESP32 with an RFID reader and LEDs, plus a companion web app.</p>
+    <div class="sketches">
+      <figure><img class="zoom" src="img/ss-crazy8s.jpg" alt="Notebook page of Crazy 8s sketches" loading="lazy"><figcaption>Crazy 8s</figcaption></figure>
+      <figure><img class="zoom" src="img/ss-lofi.jpg" alt="Collage of cardboard low-fidelity prototypes" loading="lazy"><figcaption>Low-fi models</figcaption></figure>
+      <figure><img class="zoom" src="img/ss-esp32.jpg" alt="ESP32 breadboard prototype with RFID reader, LEDs and a small screen" loading="lazy"><figcaption>ESP32 + RFID build</figcaption></figure>
+    </div>
+    <figure>
+      <img class="zoom" src="img/ss-touchpoints.jpg" alt="3D Tube carriage model annotated with touchpoints where a request could happen" loading="lazy">
+      <figcaption>Touchpoint map of a carriage: where a request could start and where a signal could land. Tap to enlarge.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section">
+    <span class="stamp">Key decisions</span>
+    <h2>What testing changed</h2>
+    <div class="pair">
+      <figure><img class="zoom" src="img/ss-tube-test.jpg" alt="The breadboard prototype held against a priority seat on a Tube train" loading="lazy"><figcaption>Testing the prototype on a real Tube.</figcaption></figure>
+      <div class="stack">
+        <p><strong>Light, not sound.</strong> Carriages run above 80 dBA, so an audio cue would be lost. We chose an eye-level pulsing light on the grab pole.</p>
+        <p><strong>No app.</strong> A critique with six people showed the companion app added friction. Tapping a card you already carry was enough.</p>
+        <p><strong>Light up a group, not a person.</strong> Experience prototyping with classmates showed one lit seat felt like being picked on. Lighting a cluster of priority seats with a warm, neutral pulse spread the ask.</p>
+        <p><strong>Opt out, not opt in.</strong> Seated passengers who can't stand can press a recessed override button. A ceiling sensor resets the system when someone moves.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="stamp">Final design</span>
+    <h2>Request, alert, offer, override</h2>
+    <ol class="journey">
+      <li><h3>Request</h3><p>Tap an NHS-verified card on a slim reader by the doors. No screen, no words.</p></li>
+      <li><h3>Alert</h3><p>A warm light on the nearby priority-seat poles pulses for 20 seconds.</p></li>
+      <li><h3>Offer</h3><p>Anyone in that cluster can stand. No single person is called out.</p></li>
+      <li><h3>Override</h3><p>A recessed button lets seated passengers with their own needs opt out, discreetly.</p></li>
+    </ol>
+    <div class="shots">
+      <figure><img class="zoom" src="img/ss-mockup.jpg" alt="Mock-up of SeatSignal in a Tube carriage with a reader by the doors and a lit grab pole" loading="lazy"><figcaption>In the carriage: reader by the doors, light on the pole.</figcaption></figure>
+      <figure><img class="zoom" src="img/ss-render-reader.jpg" alt="3D render of the round Priority Seat tap reader" loading="lazy"><figcaption>The tap reader. The time-of-flight sensor captures no images.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="section" id="ss-video">
+    <span class="stamp">Watch it</span>
+    <h2>The SeatSignal video</h2>
+    <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/WkmvSNPP3J8" title="SeatSignal video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <p class="muted">Video not loading? <a href="https://youtu.be/WkmvSNPP3J8" target="_blank" rel="noopener">Watch it on YouTube ↗</a></p>
+  </section>
+
+  <section class="section">
+    <span class="stamp">Evaluation</span>
+    <h2>Did it work?</h2>
+    <p>We used four methods: a heuristic review, a survey of 22 people, walkthroughs with AI-generated personas to look for failure points, and interviews with two TfL engineers.</p>
+    <div class="stats">
+      <div class="stat"><b>4 / 5</b><span>comfort tapping (vs 2 / 5 asking aloud)</span></div>
+      <div class="stat"><b>86%</b><span>would give up their seat</span></div>
+      <div class="stat"><b>73%</b><span>felt less singled out with cluster lighting</span></div>
+      <div class="stat"><b>64%</b><span>would notice the light (target was 75%)</span></div>
+    </div>
+    <p>People were far more comfortable tapping than asking, and the cluster lighting did its job. But we missed our noticeability target, and first-time understanding scored only 2 out of 5. The heuristic review found the same gaps: no confirmation after tapping, no way to cancel, and a signal that only works if you can see it. The TfL engineers suggested piloting on new rolling stock rather than retrofitting, and flagged contactless versus Oyster, GDPR and cost as the questions to answer next.</p>
+  </section>
+
+  <section class="section">
+    <span class="stamp">Reflection</span>
+    <h2>What I'd take forward</h2>
+    <p>The hardest tension was verification versus inclusion. Linking the card to NHS verification stops misuse, but it could shut out people without a diagnosis. Defaults mattered just as much: switching to opt-out changed who carries the burden. Next, I'd add a confirm and cancel tap, a non-visual alert such as a vibration in the seat, and a pilot at peak times on real routes.</p>
+    <p>For me, this project was about designing for a moment people find embarrassing, which is the same care I want to bring to health and accessibility work.</p>
+    <div class="btns"><a class="btn alt" href="https://youtu.be/WkmvSNPP3J8" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>
+    <p class="muted">Team: Sabrina Abdullahi Sheikh, Sam Chandler, Seow Min Koh, Jarrett Pierse and Raisa Rahman.</p>
+    <p><a class="back" href="#">← Back to all work</a></p>
+  </section>
+</div>
+
 <!-- ============ CV ============ -->
 <div id="view-cv" class="wrap" hidden>
   <a class="back" href="#">← Back to portfolio</a>
@@ -962,8 +1119,8 @@ const TL = [
   s:"Teaching GCSE maths to Year 10 students from underrepresented backgrounds."},
  {y:2026, when:"Nov 2026 – present", type:"work", title:"Operations Assistant", org:"Institute for Arts in Therapy and Education",
   s:"Running rooms and AV for arts-therapy training, in person and online."},
- {y:2026, when:"Oct – Dec 2026", type:"study", title:"Seats on the Tube", org:"MSc group project",
-  s:"How passengers can discreetly request and offer a seat."},
+ {y:2026, when:"Oct – Dec 2026", type:"project", title:"SeatSignal", org:"MSc group project", link:["#seatsignal","Case study and video"],
+  s:"Tap to ask for a priority seat on the Tube, without speaking or explaining why."},
  {y:2026, when:"Oct – Dec 2026", type:"study", title:"Qualitative research study", org:"MSc group project",
   s:"Interviews and thematic analysis on how students choose modules."},
  {y:2026, when:"Sep 2026 – Aug 2027", type:"study", title:"MSc Human-Computer Interaction", org:"University College London",
@@ -1053,7 +1210,7 @@ const TYPES = {work:"Work", study:"Study", project:"Project", award:"Achievement
 })();
 
 /* ---- routing ---- */
-const views = {home:"view-home", studybuddy:"view-studybuddy", "counsellor-app":"view-counsellor-app", "student-circus":"view-student-circus", "data-vis":"view-data-vis", cv:"view-cv"};
+const views = {home:"view-home", studybuddy:"view-studybuddy", "counsellor-app":"view-counsellor-app", "student-circus":"view-student-circus", "data-vis":"view-data-vis", seatsignal:"view-seatsignal", cv:"view-cv"};
 function route(){
   const h = location.hash.replace("#","");
   const view = views[h] ? h : "home";
