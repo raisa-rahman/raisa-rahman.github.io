@@ -406,7 +406,7 @@ footer{max-width:68rem; margin:0 auto; padding-block:2rem 3rem; border-top:2px s
           <h3>Desk Booking Web App</h3>
           <p>A desk reservation app with a clickable floor plan, booking and cancelling, a booking calendar, an "in the office" list, admin tools and downloadable reports. Module mark: 79.9.</p>
           <div class="tags"><span class="tag">Requirements</span><span class="tag">Admin tools</span><span class="tag">Reporting</span></div>
-          <div class="links"><a href="desk-booking-demo/">Try the live demo →</a><a href="https://github.com/raisa-rahman/workBasedProject" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
+          <div class="links"><a href="#desk-booking">Read the case study →</a><a href="desk-booking-demo/">Try the live demo →</a><a href="https://github.com/raisa-rahman/workBasedProject" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
         </div>
       </div>
           </div>
@@ -945,6 +945,73 @@ footer{max-width:68rem; margin:0 auto; padding-block:2rem 3rem; border-top:2px s
   </section>
 </div>
 
+<!-- ============ DESK BOOKING ============ -->
+<div id="view-desk-booking" class="wrap read" hidden>
+  <a class="back" href="#">← All work</a>
+  <section class="section" style="padding-top:2rem">
+    <span class="tape">Case study · Web app · 2024</span>
+    <h1>Desk Booking Web App</h1>
+    <p class="lede" style="font-size:1.2rem">A desk reservation app where office staff <span class="scribble">pick a desk on the floor plan</span>, book it for a day and see who else is in.</p>
+    <div class="meta">
+      <div><span class="stamp">My role</span><span>Sole developer</span></div>
+      <div><span class="stamp">Context</span><span>BSc Work Based Project (IN2034). Module mark: 79.9</span></div>
+      <div><span class="stamp">Stack</span><span>PHP, HTML, CSS, SQL, MySQL, Apache</span></div>
+      <div><span class="stamp">Tools</span><span>Visual Studio Code, phpMyAdmin, XAMPP</span></div>
+    </div>
+    <div class="btns"><a class="btn" href="desk-booking-demo/">Try the live demo</a><a class="btn alt" href="docs/desk-booking-implementation-report.pdf" target="_blank" rel="noopener">Read the implementation report ↗</a></div>
+  </section>
+
+  <section class="section">
+    <span class="stamp">What it does</span>
+    <h2>Four core tasks, plus tools for admins</h2>
+    <figure>
+      <img class="zoom" src="img/desk-floorplan.jpg" alt="Office floor plan with numbered desks that staff click to book" loading="lazy">
+      <figcaption>The floor plan staff click to choose a desk. Tap to enlarge.</figcaption>
+    </figure>
+    <div class="feature-list">
+      <div class="note"><span class="stamp">Log in</span><h3>Your own account</h3><p>Staff sign in with a username and password and land on a main menu.</p></div>
+      <div class="note"><span class="stamp">Book</span><h3>Pick a date and a desk</h3><p>Choose a day, click a desk on the floor plan and book it.</p></div>
+      <div class="note"><span class="stamp">Manage</span><h3>View and cancel</h3><p>"Manage my bookings" lists upcoming reservations, each with a cancel button.</p></div>
+      <div class="note"><span class="stamp">Plan</span><h3>Calendar and "in the office"</h3><p>A booking calendar, a weekly view and a list of who's in on a given day.</p></div>
+      <div class="note"><span class="stamp">Admin</span><h3>Admin tools</h3><p>Admins can manage and delete bookings across the office.</p></div>
+      <div class="note"><span class="stamp">Report</span><h3>Downloadable reports</h3><p>Booking data can be downloaded as a report.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="stamp">How it's built</span>
+    <h2>A simple data model, traced back to the design</h2>
+    <p>The app runs on PHP with a MySQL database on Apache, set up locally with XAMPP. Each page has its own PHP file (booking, calendar, cancelling, the "in the office" list, the weekly view, admin and reports), with shared logic in one functions file.</p>
+    <p>The implementation follows the class design from my design document:</p>
+    <div class="reqs">
+      <div class="req"><strong>User</strong><p>Handles registration and logging in. One user can have many reservations.</p></div>
+      <div class="req"><strong>Reservation</strong><p>Handles creating, viewing and cancelling bookings. Each one links one user to one desk on one day.</p></div>
+      <div class="req"><strong>Desk</strong><p>One desk can have many reservations, on different days.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="stamp">Testing</span>
+    <h2>Testing based on how people actually use it</h2>
+    <p>I wrote a test plan around the four core use cases, with test cases for both the main and alternative paths. For system testing, I weighted scenarios by how often each task happens in real use:</p>
+    <div class="stats">
+      <div class="stat"><b>30%</b><span>logging in</span></div>
+      <div class="stat"><b>30%</b><span>viewing bookings</span></div>
+      <div class="stat"><b>25%</b><span>booking a desk</span></div>
+      <div class="stat"><b>15%</b><span>cancelling</span></div>
+    </div>
+    <p>The plan also covered non-functional testing: many users at once (scalability), SQL injection and cross-site scripting (security), and running the system for long periods to check for crashes and data integrity (reliability).</p>
+  </section>
+
+  <section class="section">
+    <span class="stamp">What it shows</span>
+    <h2>From requirements to a documented product</h2>
+    <p>I built this end to end on my own: requirements, a class design, a database, a working interface, a test plan and instructions for both installers and end users. It also taught me to document a system so someone else could set it up and use it without me.</p>
+    <div class="btns"><a class="btn" href="desk-booking-demo/">Try the live demo</a><a class="btn alt" href="https://github.com/raisa-rahman/workBasedProject" target="_blank" rel="noopener">See the code on GitHub ↗</a><a class="btn alt" href="docs/desk-booking-implementation-report.pdf" target="_blank" rel="noopener">Implementation report (PDF) ↗</a></div>
+    <p><a class="back" href="#">← Back to all work</a></p>
+  </section>
+</div>
+
 <!-- ============ CV ============ -->
 <div id="view-cv" class="wrap" hidden>
   <a class="back" href="#">← Back to portfolio</a>
@@ -1137,7 +1204,7 @@ const TL = [
   s:"Helped run a 300-student charity BBQ that raised £800+."},
  {y:2024, when:"Jun – Jul 2024", type:"work", title:"Teaching Assistant", org:"Bengali Education Centre",
   s:"Helped children aged 4–16 with maths and English homework."},
- {y:2024, when:"2024", type:"project", title:"Desk reservation web app", org:"Work Based Project", link:["desk-booking-demo/","Live demo"],
+ {y:2024, when:"2024", type:"project", title:"Desk reservation web app", org:"Work Based Project", link:["#desk-booking","Case study and demo"],
   s:"PHP booking system with a clickable floor plan and admin tools."},
  {y:2024, when:"2024", type:"award", title:"Coding Kickstarter and student panel", org:"Activision Blizzard and City",
   s:"Python course, a placements panel and a university promo video."},
@@ -1210,7 +1277,7 @@ const TYPES = {work:"Work", study:"Study", project:"Project", award:"Achievement
 })();
 
 /* ---- routing ---- */
-const views = {home:"view-home", studybuddy:"view-studybuddy", "counsellor-app":"view-counsellor-app", "student-circus":"view-student-circus", "data-vis":"view-data-vis", seatsignal:"view-seatsignal", cv:"view-cv"};
+const views = {home:"view-home", studybuddy:"view-studybuddy", "counsellor-app":"view-counsellor-app", "student-circus":"view-student-circus", "data-vis":"view-data-vis", seatsignal:"view-seatsignal", "desk-booking":"view-desk-booking", cv:"view-cv"};
 function route(){
   const h = location.hash.replace("#","");
   const view = views[h] ? h : "home";
